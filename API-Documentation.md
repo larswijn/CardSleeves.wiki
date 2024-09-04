@@ -15,7 +15,7 @@ The Sleeve class is an extension/subclass of steamodded's Center class. This mea
 * `Sleeve:get_name() -> string`
   * Get name of current sleeve.
 * `Sleeve.get_current_deck_name() -> string`
-  * Get name of current deck (works in both the select screen and during a run).
+  * Get `name` of current deck (works in both the select screen and during a run). Returns deck `key` if `name` is unavailable.
 
 ## A Sleeve instance
 Note: the key will be changed on creation to `"sleeve_" + your mod prefix + "_" + original key`
