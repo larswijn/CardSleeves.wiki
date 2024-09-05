@@ -34,12 +34,12 @@ Required and optional parameters when creating a Sleeve.
 ### Methods
 Optional methods that can be (re-)implemented if a more custom effect is desired.
 * **Methods that are not implemented by default**
-  * `loc_vars()`
-* **Methods that have a simple base implementation** *= defaults*
-  * `apply() = Sleeve.apply`
-  * `trigger_effect() = Sleeve.trigger_effect`
-  * `locked_loc_vars()` - does nothing/not implemented yet
-  * `check_for_unlock()` - does nothing/not implemented yet
+  * `loc_vars(self)`
+* **Methods that have a simple base implementation**
+  * `apply(self)`
+  * `trigger_effect(self, args)`
+  * `locked_loc_vars(...)` - does nothing/not implemented yet
+  * `check_for_unlock(...)` - does nothing/not implemented yet
 
 ## Localization
 This is required! Either:
