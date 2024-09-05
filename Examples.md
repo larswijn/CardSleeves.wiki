@@ -1,5 +1,5 @@
 # Examples
-This page will have some examples of Sleeves and how to use them in other mods. You can also check out the source code to see how the 15 base sleeves are implemented.
+This page will have some examples of Sleeves and how to use them in other mods. You can also check out the source code to see how the 15 base sleeves are implemented, or other mods that have implemented Sleeves, such as [SDM_0's implementation](https://github.com/SDM0/SDM_0-s-Stuff/blob/main/data/cardsleeves.lua).
 
 Reminder to use 
 ```lua
