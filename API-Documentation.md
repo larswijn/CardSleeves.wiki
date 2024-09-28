@@ -14,8 +14,8 @@ The Sleeve class is an extension/subclass of steamodded's Center class. This mea
   * Any effects that happen during a run, like Plasma Sleeve's effect. Can be re-implemented. Similar to `SMODS.Back:trigger_effect`.
 * `Sleeve:get_name() -> string`
   * Get name of current sleeve.
-* `Sleeve.get_current_deck_name() -> string`
-  * Get `name` of current deck (works in both the select screen and during a run). Returns deck `key` if `name` is unavailable.
+* `Sleeve.get_current_deck_key() -> string`
+  * Get `key` of current deck (works in both the select screen and during a run).
 
 ## A Sleeve instance
 Note: the key will be changed on creation to `"sleeve_" + your mod prefix + "_" + original key`
@@ -25,12 +25,11 @@ Required and optional parameters when creating a Sleeve.
   * `key`,
   * `atlas`,
   * `pos`,
-  * `loc_txt` or localization entry
+  * `loc_txt` or a localization entry
 * **Optional parameters** *= defaults*:
   * `config = {}`,
-  * `discovered = false`,
   * `unlocked = true`,
-  * `unlock_condition` - does nothing/not implemented yet
+  * `unlock_condition`
 ### Methods
 Optional methods that can be (re-)implemented if a more custom effect is desired.
 * **Methods that are not implemented by default**
@@ -38,8 +37,7 @@ Optional methods that can be (re-)implemented if a more custom effect is desired
 * **Methods that have a simple base implementation**
   * `apply(self)`
   * `trigger_effect(self, args)`
-  * `locked_loc_vars(...)` - does nothing/not implemented yet
-  * `check_for_unlock(...)` - does nothing/not implemented yet
+  * `locked_loc_vars(info_queue, card)` and `check_for_unlock(args)`
 
 ## Localization
 This is required! Either:
