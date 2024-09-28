@@ -3,7 +3,7 @@ This page will have some examples of Sleeves and how to use them in other mods. 
 
 Reminder to use 
 ```lua
-if CardSleeve then
+if CardSleeves then
     -- sleeve code
 end
 ```
@@ -28,7 +28,7 @@ If you'd like to use CardSleeve's default sprites as placeholders, add `prefix_c
 CardSleeves.Sleeve {
     prefix_config = {atlas=false},
     atlas = "casl_sleeve_atlas",
-    pos = { x = 0, y = 0 },
+    pos = { x = 1, y = 3 },
     ...
 }
 ```
@@ -47,7 +47,7 @@ CardSleeves.Sleeve {
 return {
     descriptions = {
         Sleeve = {
-            sleeve_test_example = {  -- "sleeve_" + mod name + "_" + sleeve name
+            sleeve_test_example = {  -- "sleeve_" + mod prefix + "_" + sleeve original key
                 name = "Example Sleeve",
                 text = { "Does nothing" }
             }
@@ -57,6 +57,7 @@ return {
 ```
 
 ## A Sleeve with actual effects
+This sleeve actually has an effect and description.
 ```lua
 CardSleeves.Sleeve {
     key = "example",
@@ -153,6 +154,41 @@ CardSleeves.Sleeve {
             
             return args.chips, args.mult  -- make sure to return chips/mult if you want to actually modify the score!
         end
+    end
+}
+```
+
+## A Sleeve that is locked
+Sleeves can be locked (like any other center) so the player cannot use them until unlocked. Discovering Sleeves does not exist, and they are always "discovered" by default. Using unlock all or the in-game CardSleeves config option allows the player to bypass all unlock conditions.
+
+### Basic locked Sleeve
+A basic locked Sleeve using `unlock_condition`. This Sleeve unlocks after beating the green deck on gold stake.
+```lua
+CardSleeves.Sleeve {
+    ...,
+    unlocked = false,
+    unlock_condition = {deck = "b_green", stake = 8},
+}
+```
+
+### Custom locked Sleeve
+A custom locked Sleeve by re-implementing `check_for_unlock` and `locked_loc_vars`. Make sure to define an entry in the localization.
+```lua
+CardSleeves.Sleeve {
+    ...,
+    unlocked = false,
+    unlock_condition = { type = "ante_up", ante = 12 }
+    check_for_unlock = function(self, args)
+        -- see function check_for_unlock(args) at functions/common_events.lua:1163 in the base-game for more unlock types
+        if args.type == self.unlock_condition.type and args.ante >= self.unlock_condition.ante then
+            return true
+        end
+    end,
+    locked_loc_vars = function(self, info_queue, card)
+        -- very similar to loc_vars
+        local key = "sleeve_locked_ante"  -- do not use `sleeve_locked`, already used by CardSleeves
+        local vars = { self.unlock_condition.ante }
+        return { key = key, vars = vars }  -- make sure localization has an entry for this key
     end
 }
 ```
