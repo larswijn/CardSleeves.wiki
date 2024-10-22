@@ -13,7 +13,7 @@ The Sleeve class is an extension/subclass of steamodded's Center class. This mea
 * `Sleeve:trigger_effect(args)`
   * Any effects that happen during a run, like Plasma Sleeve's effect. Can be re-implemented. Similar to `SMODS.Back:trigger_effect`.
 * `Sleeve:get_name() -> string`
-  * Get name of current sleeve.
+  * Get name of this sleeve instance. Respects locked sleeves. Use `G.GAME.selected_sleeve` if you need to find the key of the currently selected Sleeve.
 * `Sleeve.get_current_deck_key() -> string`
   * Get `key` of current deck (works in both the select screen and during a run).
 
