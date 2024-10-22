@@ -85,7 +85,7 @@ CardSleeves.Sleeve {
     ...,
     loc_vars = function(self)
         local key, vars
-        if self.get_current_deck_name() ~= "Blue Deck" then
+        if self.get_current_deck_key() ~= "b_blue" then
             key = self.key
             self.config = { hands = 1 }
             vars = { self.config.hands }
@@ -141,12 +141,15 @@ If you create a Sleeve with a custom `trigger_effect(args)` method, the original
 This Sleeve adds 10 chips and 1 mult as final scoring step.
 ```lua
 CardSleeves.Sleeve {
+    key = "example",
     ...,
     config = { chips_bonus = 10, mult_bonus = 1 },
     trigger_effect = function(self, args)
         CardSleeves.Sleeve.trigger_effect(self, args)  -- perform original trigger_effect (it does nothing in this case)
         
-        if args.context == "final_scoring_step" then
+        if G.GAME.selected_sleeve == "sleeve_test_example" and args.context == "final_scoring_step" then
+            -- G.GAME.selected_sleeve check isn't needed here, but might be useful in other instances
+
             args.chips = args.chips + self.config.chips_bonus
             args.mult = args.mult + self.config.mult_bonus
 
@@ -239,7 +242,7 @@ zodiac_sleeve.config = { vouchers = {'v_tarot_merchant', 'v_planet_merchant', 'v
 -- we will need to hook loc_vars
 local zodiac_sleeve_loc_vars_ref = zodiac_sleeve.loc_vars
 zodiac_sleeve.loc_vars = function(self)
-    if self.get_current_deck_name() ~= "Zodiac Deck" then
+    if self.get_current_deck_key() ~= "b_zodiac" then
         self.config = { vouchers = {'v_tarot_merchant', 'v_planet_merchant', 'v_magic_trick' } }
         local key, vars = self.key, {}
         for _, voucher in pairs(self.config.vouchers) do
