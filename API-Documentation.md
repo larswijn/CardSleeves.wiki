@@ -10,8 +10,8 @@ The Sleeve class is an extension/subclass of steamodded's Center class. This mea
   * Get a Sleeve instance by key. Returns nil if not found.
 * `Sleeve:apply()`
   * Apply modifiers at the start of a run. Can be re-implemented. Similar to `SMODS.Back:apply`.
-* `Sleeve:trigger_effect(args)`
-  * Any effects that happen during a run, like Plasma Sleeve's effect. Can be re-implemented. Similar to `SMODS.Back:trigger_effect`.
+* `Sleeve:calculate(sleeve, context)`
+  * Any effects that happen during a run, like Plasma Sleeve's effect. Can be re-implemented. Similar to `SMODS.Back:calculate`.
 * `Sleeve:get_name() -> string`
   * Get name of this sleeve instance. Respects locked sleeves. Use `G.GAME.selected_sleeve` if you need to find the key of the currently selected Sleeve.
 * `Sleeve.get_current_deck_key() -> string`
@@ -34,9 +34,9 @@ Required and optional parameters when creating a Sleeve.
 Optional methods that can be (re-)implemented if a more custom effect is desired.
 * **Methods that are not implemented by default**
   * `loc_vars(self)`
+  * `calculate(self, sleeve, context)`
 * **Methods that have a simple base implementation**
   * `apply(self)`
-  * `trigger_effect(self, args)`
   * `locked_loc_vars(info_queue, card)` and `check_for_unlock(args)`
 
 ## Localization
