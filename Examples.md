@@ -135,27 +135,22 @@ CardSleeves.Sleeve {
 }
 ```
 
-## A Sleeve with a custom `trigger_effect(args)`
-If you create a Sleeve with a custom `trigger_effect(args)` method, the original no longer gets called, so call it if you need to.
+## A Sleeve with a custom `calculate(sleeve, context)`
+The Sleeve `calculate` method supports all the standard deck contexts, and some custom CardSleeves contexts. Sleeves do not save their config/ability when exiting the run, so don't try to scale a sleeve property by saving it to the config/ability table.
 
-This Sleeve adds 10 chips and 1 mult as final scoring step.
+This Sleeve retriggers every scored card once.
 ```lua
 CardSleeves.Sleeve {
     key = "example",
     ...,
-    config = { chips_bonus = 10, mult_bonus = 1 },
-    trigger_effect = function(self, args)
-        CardSleeves.Sleeve.trigger_effect(self, args)  -- perform original trigger_effect (it does nothing in this case)
-        
-        if G.GAME.selected_sleeve == "sleeve_test_example" and args.context == "final_scoring_step" then
-            -- G.GAME.selected_sleeve check isn't needed here, but might be useful in other instances
-
-            args.chips = args.chips + self.config.chips_bonus
-            args.mult = args.mult + self.config.mult_bonus
-
-            update_hand_text({delay = 0}, {mult = args.mult, chips = args.chips})  -- visual only
-            
-            return args.chips, args.mult  -- make sure to return chips/mult if you want to actually modify the score!
+    config = { repetitions = 1 },
+    calculate = function(self, sleeve, context)
+        if context.cardarea == G.play and context.repetition and not context.repetition_only then
+            return {
+                repetitions = sleeve.config.repetitions,
+                message = localize('k_again_ex'),
+                message_card = context.other_card
+            }
         end
     end
 }
@@ -170,7 +165,7 @@ A basic locked Sleeve using `unlock_condition`. This Sleeve unlocks after beatin
 CardSleeves.Sleeve {
     ...,
     unlocked = false,
-    unlock_condition = {deck = "b_green", stake = 8},
+    unlock_condition = {deck = "b_green", stake = "stake_gold"},
 }
 ```
 
@@ -197,17 +192,17 @@ CardSleeves.Sleeve {
 ```
 
 ## A Sleeve based on a deck
-If a deck has an "independent" `apply` or `trigger_effect`, you might be able to simply reference it while creating the Sleeve for it instead of having to copy-paste the effect. Obviously does not work if you would like your sleeve to have a unique deck+sleeve effect. Assuming mod name is `test`.
+If a deck has an "independent" `apply` or `calculate`, you might be able to simply reference it while creating the Sleeve for it instead of having to copy-paste the effect. Obviously does not work if you would like your sleeve to have a unique deck+sleeve effect. Assuming mod name is `test`.
 ```lua
-SMODS.Back {
+local example_back = SMODS.Back {
     key = "example",
     pos = {x = 0, y = 4},
     loc_txt = {
         name = "Example Deck",
         text = { "Adds loads of cards at every final scoring step" }
     },
-    trigger_effect = function(self, args)
-        if args.context == "final_scoring_step" then
+    calculate = function(self, back, context)
+        if context.context == "final_scoring_step" then
             for k, v in pairs(G.P_CARDS) do
                 local s, r = string.sub(k, 1, 1), string.sub(k, 3, 3)
                 card_from_control({s=s, r=r})  -- add to deck function in base balatro
@@ -218,8 +213,8 @@ SMODS.Back {
 
 CardSleeves.Sleeve {
     ...,
-    -- The example deck's trigger_effect does not use config values or similar, and can just be referenced here
-    trigger_effect = SMODS.Back.obj_table["b_test_example"].trigger_effect
+    -- The example deck's calculate does not use config values or similar, and can just be referenced here
+    calculate = example_back.calculate  -- or SMODS.Back.obj_table["b_test_example"].calculate
 }
 ```
 
