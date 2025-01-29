@@ -7,7 +7,7 @@ If you are trying to create a new sleeve, this page has no use for you. Check ou
 ## `unlock_condition.stake`
 Deprecated `unlock_condition.stake` being an index. A warning will pop up when an index is used instead of a key. This would break when mods would add stakes in-between the vanilla stakes, and shift the stake unlock requirement over.
 
-Keep the key `stake`, but change it to the stake key instead (e.g. `stake = 2` -> `stake = "stake_red"`; or see [TODO](TODO)).
+Keep the key `stake`, but change it to the stake key instead, e.g. `stake = 2` -> `stake = "stake_red"`; or see [this commit](https://github.com/larswijn/CardSleeves/commit/9ee2c280fc6e131cb0e9710087f43b7748ea0531#diff-11d38c52b3af32cb400db8f9985fe25fee28cff3e644034aea5e1417ea557c30R410).
 ## `:calculate`
 Sleeves now additionally support the steamodded default `:calculate`, with all its contexts and returns. This still includes CardSleeves' custom contexts.
 
