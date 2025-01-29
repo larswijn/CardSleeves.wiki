@@ -1,5 +1,7 @@
 # API changes
-This page documents all (breaking) API changes in CardSleeves for other mod developers, most recent first.
+This page documents all (breaking) API changes in CardSleeves for existing implementations of sleeves, most recent first.
+
+If you are trying to create a new sleeve, this page has no use for you. Check out [API Documentation](../API-Documentation) instead.
 
 # V1.6.0
 ## `unlock_condition.stake`
