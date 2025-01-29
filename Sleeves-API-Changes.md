@@ -17,7 +17,7 @@ No worries if your sleeve still uses `:trigger_effect`, as I probably will suppo
 ## Removed `get_current_deck_name`
 Permanently removed `get_current_deck_name`. This function had been deprecated since V1.4.1, and is now removed completely.
 
-See the [V1.4.1 API changes](https://github.com/larswijn/CardSleeves/wiki/API-changes#V1.4.1) for more information.
+See the [V1.4.1 API changes](https://github.com/larswijn/CardSleeves/wiki/API-changes#v141) for more information.
 
 # V1.5.0
 ## Sprite sheet 2 px gap
