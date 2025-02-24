@@ -85,14 +85,14 @@ CardSleeves.Sleeve {
     ...,
     loc_vars = function(self)
         local key, vars
-        if self.get_current_deck_key() ~= "b_blue" then
-            key = self.key
-            self.config = { hands = 1 }
-            vars = { self.config.hands }
-        else
+        if self.get_current_deck_key() == "b_blue" then
             key = self.key .. "_alt"
             self.config = { discards = 2 }
             vars = { self.config.discards }
+        else
+            key = self.key
+            self.config = { hands = 1 }
+            vars = { self.config.hands }
         end
         return { key = key, vars = vars }
     end,
@@ -237,15 +237,15 @@ zodiac_sleeve.config = { vouchers = {'v_tarot_merchant', 'v_planet_merchant', 'v
 -- we will need to hook loc_vars
 local zodiac_sleeve_loc_vars_ref = zodiac_sleeve.loc_vars
 zodiac_sleeve.loc_vars = function(self)
-    if self.get_current_deck_key() ~= "b_zodiac" then
+    if self.get_current_deck_key() == "b_zodiac" then
+        return zodiac_sleeve_loc_vars_ref(self)
+    else
         self.config = { vouchers = {'v_tarot_merchant', 'v_planet_merchant', 'v_magic_trick' } }
         local key, vars = self.key, {}
         for _, voucher in pairs(self.config.vouchers) do
             vars[#vars+1] = localize{type = 'name_text', key = voucher, set = 'Voucher'}
         end
         return { key = key, vars = vars}
-    else
-        return zodiac_sleeve_loc_vars_ref(self)
     end
 end
 ```
