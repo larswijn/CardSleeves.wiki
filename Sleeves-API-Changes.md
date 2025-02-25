@@ -3,6 +3,12 @@ This page documents all (breaking) API changes in CardSleeves for existing imple
 
 If you are trying to create a new sleeve, this page has no use for you. Check out [API Documentation](https://github.com/larswijn/CardSleeves/wiki/API-Documentation) instead.
 
+# V1.6.4
+## `get_name()`
+Deprecated `Sleeve:get_name()`, since it did not respect `loc_vars` key change.
+
+Use `generate_ui` instead to get both the description and name.
+
 # V1.6.0
 ## `unlock_condition.stake`
 Deprecated `unlock_condition.stake` being an index. A warning will pop up when an index is used instead of a key. This would break when mods would add stakes in-between the vanilla stakes, and shift the stake unlock requirement over.
