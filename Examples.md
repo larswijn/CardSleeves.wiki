@@ -116,19 +116,19 @@ return {
 }
 ```
 
-## A Sleeve with a custom `apply()`
-If you create a Sleeve with a custom `apply()` method, the original no longer gets called, so call it if you need to.
+## A Sleeve with a custom `apply(sleeve)`
+If you create a Sleeve with a custom `:apply(sleeve)` method, the original no longer gets called, so call it if you need to.
 ```lua
 CardSleeves.Sleeve {
     ...,
     config = { joker_slot = 2, win_ante = 10 },
-    apply = function(self)
+    apply = function(self, sleeve)
         -- base apply does not support setting the win_ante, so we have to do it ourselves
         G.GAME.win_ante = self.config.win_ante
 
         -- pick one of the 2 next options to change joker slots
         -- option A: call base apply to apply the +2 joker slots:
-        CardSleeves.Sleeve.apply(self)
+        CardSleeves.Sleeve.apply(self, sleeve)
         -- option B: apply the +2 joker slots yourself
         G.GAME.starting_params.joker_slots = G.GAME.starting_params.joker_slots + self.config.joker_slot
     end
