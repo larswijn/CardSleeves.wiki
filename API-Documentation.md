@@ -12,10 +12,10 @@ The Sleeve class is an extension/subclass of steamodded's Center class. This mea
   * Apply modifiers at the start of a run. Can be re-implemented. Similar to `SMODS.Back:apply`.
 * `Sleeve:calculate(sleeve, context)`
   * Any effects that happen during a run, like Plasma Sleeve's effect. Can be implemented. Similar to `SMODS.Back:calculate`.
-* `Sleeve:get_name() -> string`
-  * Get name of this sleeve instance. Respects locked sleeves. Use `G.GAME.selected_sleeve` if you need to find the key of the currently selected Sleeve.
 * `Sleeve.get_current_deck_key() -> string`
   * Get `key` of current deck (works in both the select screen and during a run).
+* `Sleeve:generate_ui`
+  * Get name and description of this sleeve instance. Respects locked sleeves and `loc_vars`. Use `G.GAME.selected_sleeve` if you need to find the key of the currently selected Sleeve.
 
 ## A Sleeve instance
 Note: the key will be changed on creation to `"sleeve_" + your mod prefix + "_" + original key`
