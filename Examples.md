@@ -124,13 +124,13 @@ CardSleeves.Sleeve {
     config = { joker_slot = 2, win_ante = 10 },
     apply = function(self, sleeve)
         -- base apply does not support setting the win_ante, so we have to do it ourselves
-        G.GAME.win_ante = self.config.win_ante
+        G.GAME.win_ante = sleeve.config.win_ante
 
         -- pick one of the 2 next options to change joker slots
         -- option A: call base apply to apply the +2 joker slots:
         CardSleeves.Sleeve.apply(self, sleeve)
         -- option B: apply the +2 joker slots yourself
-        G.GAME.starting_params.joker_slots = G.GAME.starting_params.joker_slots + self.config.joker_slot
+        G.GAME.starting_params.joker_slots = G.GAME.starting_params.joker_slots + sleeve.config.joker_slot
     end
 }
 ```
