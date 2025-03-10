@@ -9,7 +9,7 @@ The Sleeve class is an extension/subclass of steamodded's Center class. This mea
 * `Sleeve:get_obj(key) -> CardSleeves.Sleeve`
   * Get a Sleeve instance by key. Returns nil if not found.
 * `Sleeve:apply(sleeve)`
-  * Apply modifiers at the start of a run. Can be re-implemented. Similar to `SMODS.Back:apply`.
+  * Apply modifiers at the start of a run. Can be re-implemented. Similar to `SMODS.Back:apply`. Defining it will overwrite any default apply behavior, and the original apply function will need to be called if wanted.
 * `Sleeve:calculate(sleeve, context)`
   * Any effects that happen during a run, like Plasma Sleeve's effect. Can be implemented. Similar to `SMODS.Back:calculate`.
 * `Sleeve.get_current_deck_key() -> string`
