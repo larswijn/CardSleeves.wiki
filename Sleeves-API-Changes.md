@@ -5,7 +5,9 @@ If you are trying to create a new sleeve, this page has no use for you. Check ou
 
 # V1.7.1
 ## Removed `get_name()`
-Deprecated `Sleeve:get_name()`, since it did not respect `loc_vars` key change. As far I'm aware, no mod actually used this function.
+Removed `Sleeve:get_name()`. As far I'm aware, no mod actually used this function.
+
+See [V1.6.4 API changes](#v164) for more information.
 
 # V1.6.4
 ## Deprecated `get_name()`
