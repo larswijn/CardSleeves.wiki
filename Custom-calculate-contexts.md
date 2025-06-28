@@ -25,9 +25,10 @@ These contexts do not have a base game equivalent, but might be useful.
 ```lua
     after_use_consumable = true
 ```
-5. On shop enter/reroll (directly after `Tag:apply_to_run{type = 'shop_final_pass'}`), with context: 
+5. DEPRECATED, DO NOT USE: On shop enter/reroll (directly after `Tag:apply_to_run{type = 'shop_final_pass'}`), with context: 
 ```lua
     shop_final_pass = true
+    deprecated = true
 ```
 
 ##
