@@ -3,6 +3,10 @@ This page documents all (breaking) API changes in CardSleeves for existing imple
 
 If you are trying to create a new sleeve, this page has no use for you. Check out [API Documentation](https://github.com/larswijn/CardSleeves/wiki/API-Documentation) instead.
 
+# V1.8.0
+## Deprecated the sleeve-only `shop_final_pass` context
+This context has been turned obsolete since the introduction of the SMODS `starting_shop` context from [SMODS#469](https://github.com/Steamodded/smods/pull/469) in SMODS version 1424a. Please use the smods starting_shop context instead.
+
 # V1.7.1
 ## Removed `get_name()`
 Removed `Sleeve:get_name()`. As far I'm aware, no mod actually used this function.
