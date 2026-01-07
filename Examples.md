@@ -170,7 +170,7 @@ CardSleeves.Sleeve {
 ```
 
 ### Custom locked Sleeve
-A custom locked Sleeve by re-implementing `check_for_unlock` and `locked_loc_vars`. Make sure to define an entry in the localization.
+A custom locked Sleeve by re-implementing `check_for_unlock` and `locked_loc_vars`. Make sure to define an entry in the `Sleeve` localization set.
 ```lua
 CardSleeves.Sleeve {
     ...,
@@ -184,9 +184,13 @@ CardSleeves.Sleeve {
     end,
     locked_loc_vars = function(self, info_queue, card)
         -- very similar to loc_vars
-        local key = "sleeve_locked_ante"  -- do not use `sleeve_locked`, already used by CardSleeves
+        local key = "sleeve_locked_ante"
+        --[[ Localization key:
+        -- Define this key "globally" under the `Sleeve` set, not as sub-entry of your specific sleeve.
+        -- For an example, look at the `sleeve_locked` entry as used by CardSleeves in the localization files. Do NOT overwrite the `sleeve_locked` key.
+        --]]
         local vars = { self.unlock_condition.ante }
-        return { key = key, vars = vars }  -- make sure localization has an entry for this key
+        return { key = key, vars = vars }
     end
 }
 ```
